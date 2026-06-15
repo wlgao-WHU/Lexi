@@ -1,0 +1,109 @@
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  background: #fbf7ee;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  font-family: "Inter", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  background:
+    linear-gradient(120deg, rgba(198, 163, 106, 0.08), transparent 26%),
+    linear-gradient(180deg, #fbf7ee 0%, #f4ead8 100%);
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.48;
+}
+
+@layer components {
+  .section-shell {
+    @apply mx-auto max-w-7xl px-5 py-20 lg:px-8;
+  }
+
+  .section-heading {
+    @apply mb-10 flex flex-col gap-3 sm:mb-12;
+  }
+
+  .section-heading h2 {
+    @apply font-display text-5xl leading-tight text-ink sm:text-6xl;
+  }
+
+  .eyebrow {
+    @apply text-xs font-medium uppercase tracking-[0.28em] text-gold;
+  }
+
+  .nav-link {
+    @apply relative transition hover:text-ink;
+  }
+
+  .nav-link::after {
+    @apply absolute -bottom-2 left-0 h-px w-0 bg-gold transition-all content-[''];
+  }
+
+  .nav-link:hover::after {
+    @apply w-full;
+  }
+
+  .primary-button {
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-ink px-6 py-3 text-sm font-medium tracking-[0.08em] text-pearl shadow-luxe transition hover:bg-espresso;
+  }
+
+  .secondary-button {
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-gold/35 bg-white/60 px-6 py-3 text-sm font-medium tracking-[0.04em] text-espresso transition hover:border-gold hover:bg-white;
+  }
+
+  .icon-button {
+    @apply inline-flex h-10 w-10 items-center justify-center rounded-full border border-gold/20 bg-white/55 text-espresso transition hover:border-gold hover:bg-white;
+  }
+
+  .luxe-card {
+    @apply rounded-lg border border-white/70 bg-white/58 shadow-luxe backdrop-blur transition duration-300 hover:-translate-y-1 hover:border-gold/25;
+  }
+
+  .product-image {
+    @apply relative h-72 overflow-hidden bg-cream;
+  }
+
+  .product-image::after {
+    @apply absolute inset-0 bg-gradient-to-t from-ink/18 via-transparent to-white/10 content-[''];
+  }
+
+  .product-image img {
+    transform: scale(1.15);
+  }
+
+  .footer-link {
+    @apply flex items-center gap-3 rounded-full border border-pearl/10 px-4 py-3 text-sm text-pearl/72 transition hover:border-champagne/50 hover:text-pearl;
+  }
+}
+
+@media (max-width: 640px) {
+  .section-heading h2 {
+    font-size: 2.75rem;
+  }
+}
